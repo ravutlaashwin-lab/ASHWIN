@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Study Companion</title>
+</head>
+<body>
+  <h2>Study Companion</h2>
+  Name: <input id="name" /><br/>
+  Subject:
+  <select id="subject">
+    <option value="math">Math</option>
+    <option value="science">Science</option>
+    <option value="history">History</option>
+    <option value="english">English</option>
+    <option value="computer_science">Computer Science</option>
+  </select><br/>
+  <button onclick="startStudy()">Start</button>
+
+  <div id="topics"></div>
+  <br/>
+  <input id="question" placeholder="Ask question" />
+  <button onclick="askQuestion()">Ask</button>
+  <div id="answer"></div>
+
+  <script>
+    const topics = {
+      math: ["Algebra", "Geometry", "Calculus"],
+      science: ["Physics", "Chemistry", "Biology"],
+      history: ["Ancient Egypt", "WWII", "Renaissance"],
+      english: ["Grammar", "Literary Devices", "Essay Writing"],
+      computer_science: ["Programming", "Algorithms", "Data Structures"]
+    };
+
+    const answers = {
+      "what is algebra": "Algebra is about solving unknowns.",
+      "define cell": "A cell is the smallest unit of life.",
+      "who was napoleon": "Napoleon was a French leader.",
+      "what is a noun": "A noun names a person, place or thing.",
+      "what is an algorithm": "An algorithm is a problem-solving method.",
+      "what is programming": "Programming is writing code for computers."
+    };
+
+    function startStudy() {
+      const subj = document.getElementById('subject').value;
+      const list = topics[subj].slice(0, 2);
+      document.getElementById('topics').innerHTML = 'Topics: ' + list.join(', ');
+      document.getElementById('answer').innerHTML = '';
+    }
+
+    function askQuestion() {
+      const q = document.getElementById('question').value.toLowerCase();
+      if (q === 'exit') {
+        document.getElementById('answer').innerHTML = "Good luck, happy studying!";
+        return;
+      }
+      document.getElementById('answer').innerHTML = answers[q] || "Sorry, I don't know that.";
+    }
+  </script>
+</body>
+</html>
